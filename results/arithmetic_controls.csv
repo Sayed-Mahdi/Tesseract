@@ -1,0 +1,9 @@
+hypothesis,tests,fp32_misses,bf16_misses
+published,201,0,0
+normalized,201,5,0
+24,201,193,62
+26,201,155,6
+normRN,201,199,180
+eight,201,199,15
+floor,201,186,43
+backwards,201,200,182

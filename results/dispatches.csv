@@ -1,0 +1,7 @@
+archive,model,states,vocab,fit_positions_per_path,width_id_changes
+13.1,pythia,1344,50304,6438912,3
+13.1,smol,1344,49152,0,0
+13.1,qwen,1344,151936,0,0
+13.2,q35,1344,248320,31784960,0
+13.2,qwen,1344,151936,19447808,0
+13.2,smol,1344,49152,6291456,0

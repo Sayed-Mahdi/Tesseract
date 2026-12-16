@@ -1,0 +1,86 @@
+PROJECT TESSERACT  /  THIRD-PARTY NOTICES
+
+Scope
+
+This portfolio contains project source, technical notes, synthetic examples
+and observations from experiments. The dependencies and reference projects
+below are supplied separately by their respective publishers. This edition
+includes no vendor headers, library source, object code, prebuilt kernels,
+toolkit, model parameters, prompts, token sequences or dataset examples.
+None of the licenses in this inventory is adopted as a license for original
+Tesseract material. See LICENSE for the project's rights notice.
+
+Dependencies of the public checks
+
+• Python and the standard library, Python Software Foundation and contributors.
+  PSF License and notices     https://docs.python.org/3/license.html
+• NumPy 1.26.4, NumPy Developers. BSD 3-Clause and bundled-component notices.
+  https://github.com/numpy/numpy/blob/v1.26.4/LICENSE.txt
+• zlib, Jean-loup Gailly and Mark Adler, via Python's standard library.
+  https://zlib.net/zlib_license.html
+• NVIDIA CUDA Toolkit, Runtime, cuBLAS, cuBLASLt and profiling interfaces.
+  NVIDIA Corporation. NVIDIA SDK agreement and toolkit-specific terms.
+  https://docs.nvidia.com/cuda/eula/index.html
+  https://docs.nvidia.com/cuda/archive/12.9.1/eula/index.html
+• PyTorch and its contributors. BSD-style license with additional notices.
+  https://github.com/pytorch/pytorch/blob/main/LICENSE
+• vLLM project and contributors. Apache License 2.0.
+  https://github.com/vllm-project/vllm/blob/main/LICENSE
+• FlashAttention, credited to the contributors named by the upstream project.
+  BSD 3-Clause. The optional fixture calls the interface provided by vLLM.
+  https://github.com/Dao-AILab/flash-attention/blob/main/LICENSE
+
+Additional comparison systems and prior art
+
+• FlashInfer project and contributors. Apache License 2.0.
+  https://github.com/flashinfer-ai/flashinfer/blob/main/LICENSE
+• NVIDIA CUTLASS. BSD 3-Clause and upstream third-party notices.
+  https://github.com/NVIDIA/cutlass/blob/main/LICENSE.txt
+• NVIDIA cuDNN. NVIDIA software license agreement.
+  https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html
+• dphnAI NF12 1.1.0. Apache License 2.0 in the tested source.
+  https://github.com/dphnAI/nf12/tree/97c4101541a8d92d2b3d89c910c452cfa8efc9c9
+• Guy Shafir, Binade R4. Apache License 2.0 in the tested source.
+  https://github.com/GuyShafir/binade/tree/b8a0afa207627244997388a7012759f17469545b
+• SGLang project and contributors. Apache License 2.0. Prior art for using
+  current K and V directly while preserving a persistent cache.
+  https://github.com/sgl-project/sglang/blob/main/LICENSE
+
+The arithmetic study cites work by Faizan A. Khattak and Mantas Mikaitis
+and by Peichen Xie, Yanjie Gao, Yang Wang and Jilong Xue. See the detailed
+references and scope of the empirical models in docs/numerics.md.
+
+Model provenance
+
+The respective model cards identify Apache License 2.0. Material from those
+repositories remains with the upstream projects. These identifiers document
+the inputs to historical experiments. The public replay requires no models.
+
+• Qwen team, Qwen3.5-0.8B
+  https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17
+• Qwen team, Qwen3-0.6B
+  https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca
+• HuggingFaceTB, SmolLM2-135M-Instruct
+  https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac
+• EleutherAI, Pythia-70M. The experiment converted FP16 to BF16.
+  https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42
+
+Historical workloads
+
+The research used synthetic data and public evaluation material, including
+these sources. Dataset terms may differ from the licenses of associated code.
+No permission to redistribute upstream material is implied.
+
+• OpenAI GSM8K and HumanEval
+  https://github.com/openai/grade-school-math
+  https://github.com/openai/human-eval
+• Lin, Hilton and Evans, TruthfulQA
+  https://github.com/sylinrl/TruthfulQA
+• Stanford Question Answering Dataset
+  https://rajpurkar.github.io/SQuAD-explorer/
+• LMSYS MT-Bench
+  https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge
+
+Names and marks identify the systems evaluated. Their owners have not been
+asked to certify, sponsor or endorse this independent work. Consult the
+license and notices accompanying the specific version of each dependency.

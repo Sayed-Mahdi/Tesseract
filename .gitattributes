@@ -1,0 +1,4 @@
+* text=auto eol=lf
+results/*.csv text eol=lf
+results/SHA256SUMS text eol=lf
+docs/figures/*.svg text eol=lf

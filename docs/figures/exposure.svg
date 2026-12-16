@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 534" width="1080" height="534" role="img" aria-labelledby="title subtitle">
+<title id="title">GPU time exposed in the stock engine</title><desc id="subtitle">Exclusive share of each profiled window  /  Qwen3.5-0.8B  /  vLLM 0.35.0</desc>
+<rect width="1080" height="534" rx="14" fill="#101d2d"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36" y="49" text-anchor="start" font-size="26" font-weight="700" fill="#f3f7fc">GPU time exposed in the stock engine</text>
+<text x="36" y="83" text-anchor="start" font-size="17" font-weight="400" fill="#b3c5da">Exclusive share of each profiled window  /  Qwen3.5-0.8B  /  vLLM 0.35.0</text>
+<path d="M36 108 L1044 108" fill="none" stroke="#33465f" stroke-width="1" stroke-linecap="round"/>
+<path d="M217 139 L239 139" fill="none" stroke="#8abaff" stroke-width="7" stroke-linecap="round"/>
+<text x="255" y="145" text-anchor="start" font-size="17" font-weight="400" fill="#f3f7fc">Matrix operations</text>
+<path d="M510 139 L532 139" fill="none" stroke="#5ce3c0" stroke-width="7" stroke-linecap="round"/>
+<text x="548" y="145" text-anchor="start" font-size="17" font-weight="400" fill="#f3f7fc">Attention + cache writes</text>
+<path d="M216 167 L216 452" fill="none" stroke="#33465f" stroke-width="1" stroke-linecap="round"/>
+<text x="216" y="479" text-anchor="middle" font-size="16" font-weight="400" fill="#b3c5da">0%</text>
+<path d="M404 167 L404 452" fill="none" stroke="#33465f" stroke-width="1" stroke-linecap="round"/>
+<text x="404" y="479" text-anchor="middle" font-size="16" font-weight="400" fill="#b3c5da">20%</text>
+<path d="M592 167 L592 452" fill="none" stroke="#33465f" stroke-width="1" stroke-linecap="round"/>
+<text x="592" y="479" text-anchor="middle" font-size="16" font-weight="400" fill="#b3c5da">40%</text>
+<path d="M780 167 L780 452" fill="none" stroke="#33465f" stroke-width="1" stroke-linecap="round"/>
+<text x="780" y="479" text-anchor="middle" font-size="16" font-weight="400" fill="#b3c5da">60%</text>
+<path d="M968 167 L968 452" fill="none" stroke="#33465f" stroke-width="1" stroke-linecap="round"/>
+<text x="968" y="479" text-anchor="middle" font-size="16" font-weight="400" fill="#b3c5da">80%</text>
+<text x="36" y="193" text-anchor="start" font-size="18" font-weight="400" fill="#f3f7fc">Joined, 4K</text>
+<path d="M216 179 L784.86 179" fill="none" stroke="#8abaff" stroke-width="6" stroke-linecap="round"/>
+<text x="797.86" y="184" text-anchor="start" font-size="15" font-weight="400" fill="#8abaff">60.52%</text>
+<path d="M216 196 L294.67 196" fill="none" stroke="#5ce3c0" stroke-width="6" stroke-linecap="round"/>
+<text x="307.67" y="201" text-anchor="start" font-size="15" font-weight="400" fill="#5ce3c0">8.37%</text>
+<text x="36" y="240" text-anchor="start" font-size="18" font-weight="400" fill="#f3f7fc">Repeat, 4K</text>
+<path d="M216 226 L825.11 226" fill="none" stroke="#8abaff" stroke-width="6" stroke-linecap="round"/>
+<text x="838.11" y="231" text-anchor="start" font-size="15" font-weight="400" fill="#8abaff">64.80%</text>
+<path d="M216 243 L299.98 243" fill="none" stroke="#5ce3c0" stroke-width="6" stroke-linecap="round"/>
+<text x="312.98" y="248" text-anchor="start" font-size="15" font-weight="400" fill="#5ce3c0">8.93%</text>
+<text x="36" y="287" text-anchor="start" font-size="18" font-weight="400" fill="#f3f7fc">Uniform, 4K</text>
+<path d="M216 273 L828.35 273" fill="none" stroke="#8abaff" stroke-width="6" stroke-linecap="round"/>
+<text x="841.35" y="278" text-anchor="start" font-size="15" font-weight="400" fill="#8abaff">65.14%</text>
+<path d="M216 290 L300.45 290" fill="none" stroke="#5ce3c0" stroke-width="6" stroke-linecap="round"/>
+<text x="313.45" y="295" text-anchor="start" font-size="15" font-weight="400" fill="#5ce3c0">8.98%</text>
+<text x="36" y="348" text-anchor="start" font-size="18" font-weight="400" fill="#f3f7fc">D1</text>
+<path d="M216 334 L916.71 334" fill="none" stroke="#8abaff" stroke-width="6" stroke-linecap="round"/>
+<text x="929.71" y="339" text-anchor="start" font-size="15" font-weight="400" fill="#8abaff">74.54%</text>
+<path d="M216 351 L261.71 351" fill="none" stroke="#5ce3c0" stroke-width="6" stroke-linecap="round"/>
+<text x="274.71" y="356" text-anchor="start" font-size="15" font-weight="400" fill="#5ce3c0">4.86%</text>
+<text x="36" y="395" text-anchor="start" font-size="18" font-weight="400" fill="#f3f7fc">D16</text>
+<path d="M216 381 L879.67 381" fill="none" stroke="#8abaff" stroke-width="6" stroke-linecap="round"/>
+<text x="892.67" y="386" text-anchor="start" font-size="15" font-weight="400" fill="#8abaff">70.60%</text>
+<path d="M216 398 L244.39 398" fill="none" stroke="#5ce3c0" stroke-width="6" stroke-linecap="round"/>
+<text x="257.39" y="403" text-anchor="start" font-size="15" font-weight="400" fill="#5ce3c0">3.02%</text>
+<text x="36" y="442" text-anchor="start" font-size="18" font-weight="400" fill="#f3f7fc">Mixed</text>
+<path d="M216 428 L887.52 428" fill="none" stroke="#8abaff" stroke-width="6" stroke-linecap="round"/>
+<text x="900.52" y="433" text-anchor="start" font-size="15" font-weight="400" fill="#8abaff">71.44%</text>
+<path d="M216 445 L272.71 445" fill="none" stroke="#5ce3c0" stroke-width="6" stroke-linecap="round"/>
+<text x="285.71" y="450" text-anchor="start" font-size="15" font-weight="400" fill="#5ce3c0">6.03%</text>
+<path d="M36 311 L1044 311" fill="none" stroke="#33465f" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="513" text-anchor="start" font-size="16" font-weight="400" fill="#b3c5da">Six selected windows shown. All eight windows and 66,810 activity intervals are in the replay.</text>
+</g>
+</svg>

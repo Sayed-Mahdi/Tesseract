@@ -1,4 +1,4 @@
-# PROJECT TESSERACT
+# Project Tesseract | GPU Systems & Deep Learning Research
 
 *Exploring the performance and numerical limits of modern GPU inference systems.*
 
@@ -6,7 +6,7 @@
 
 [Attention study](docs/attention.md) · [CUDA kernels](src/cuda/warp_projection.cu) · [Numerical analysis](docs/numerics.md) · [Reproduce the results](docs/reproduction.md)
 
-How much faster can a GPU serve a language model while returning exactly the same answers? Tesseract is an independent investigation of where vLLM spends time, which work can safely be removed, and how the answer changes when a stronger implementation enters the comparison.
+How much faster can a GPU serve a language model while returning exactly the same answers? Tesseract measures where vLLM spends time, tests which operations can be skipped safely, and checks whether the gains hold against stronger implementations.
 
 On an **NVIDIA GeForce RTX 5090 Laptop GPU**, reading fresh keys and values directly while still writing the persistent cache improved **attention throughput by 7.17–8.11%** over stock vLLM paged FlashAttention-2 in a 4,096-token prefill test. A separate check inside the live engine matched **344,457,216 BF16 attention outputs** and **1,194 generated token positions**. That check was untimed.
 
@@ -32,7 +32,7 @@ The fresh-input strategy has [precedent in SGLang](https://github.com/sgl-projec
 The numerical reference is the deployed operation at the tested shape and precision. A result closer to a real-number dot product can still fail that contract. The experiments separate three questions.
 
 1. **Storage.** Does a transformation preserve every input bit? The [representation checks](src/representation/bf16.py) exercise all 65,536 BF16 words, including signed zeros and NaN payloads.
-2. **Execution.** Does the operation preserve output words, cache state and downstream token choices? The [CUDA study](src/cuda/warp_projection.cu) uses warp-level `mma.sync`, BF16 inputs, FP32 accumulators and explicit reduction controls. [C++ and integer models](src/arithmetic/) test arithmetic hypotheses independently.
+2. **Execution.** Does the operation preserve output words, cache state and downstream token choices? The [CUDA study](src/cuda/warp_projection.cu) uses warp-level `mma.sync`, BF16 inputs, FP32 accumulators and explicit reduction controls. [C++ and integer models](src/arithmetic/) test arithmetic hypotheses separately from the GPU implementation.
 3. **Service.** Does the saved time survive competition, overlap, setup and request deadlines? The [analysis](benchmarks/) replays randomized order, hardware eligibility and paired confidence intervals. Every arrival belongs in the service evaluation.
 
 For a component with exclusive share $f$ and measured rate factor $s$, a fixed-work estimate is

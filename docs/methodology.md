@@ -11,7 +11,7 @@
 * He required competition against optimized libraries, persistent cache writes, native shared-page FlashInfer where applicable, explicit disclosure of failed candidates and separate comparisons for sustained and full-cost execution.
 * He supervised experimental access, required exclusive hardware checks and stopped manual power-control work. He retained automatic operation as a distinct measurement regime and required frozen references and historical evidence to be preserved.
 
-AI coding and research agents contributed substantially to mathematical exploration, code generation in CUDA C++, C++ and Python, debugging, experiment execution, hypothesis testing, analysis and preparation of this edition. Project leadership and validation standards are credited to Mahdi. Individual implementations and derivations are presented as assisted project work. The project makes no claim of sole human authorship or independent external replication.
+AI coding and research agents contributed substantially to mathematical exploration, code generation in CUDA C++, C++ and Python, debugging, experiment execution, hypothesis testing, analysis and preparation of this edition. Project leadership and validation standards are credited to Mahdi. Individual implementations and derivations are presented as assisted project work. The project makes no claim of sole human authorship or replication by an outside team.
 
 The public history records preparation of this edition. The research artifacts originated outside this repository and had no separate Tesseract commit history to import. Existing project and third-party credits are preserved. The release includes only screened records and implementations.
 
@@ -74,7 +74,7 @@ The bootstrap creates 20,000 replicates by sampling complete paired units with r
 | Dense matrix | Six cycles per shape and the earliest five eligible cycles, subject to aggregate balance. The same exact variant must pass wall and event tests in both panels. |
 | Vocabulary projection | Short inputs resample eight activation pairs. Sustained and inclusive panels each resample 24 complete blocks. The original implementation used multinomial counts. |
 
-The separate-page promotion test also required the first 24 and all 48 unfiltered blocks, wall lower bounds above one and event point ratios above one across required cells and processes, with stratified and circular triplet sensitivities. A 10% kernel claim raises the comparison threshold to 1.10. The first process failed the required hardware count. The public replay reproduces the all-48 and eligible matched wall contrasts. The incomplete process stays ineligible, independent of its timings.
+The separate-page promotion test also required the first 24 and all 48 unfiltered blocks, wall lower bounds above one and event point ratios above one across required cells and processes, with stratified and circular triplet sensitivities. A 10% kernel claim raises the comparison threshold to 1.10. The first process failed the required hardware count. The public replay reproduces the all-48 and eligible matched wall contrasts. The incomplete process stays ineligible regardless of its timings.
 
 ## The service target
 

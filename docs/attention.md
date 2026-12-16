@@ -61,7 +61,7 @@ For example, $1229.36/1137.11-1$ gives 8.11% more work per unit time, while $1-1
 
 ### Pairing and qualification
 
-Each order, stream and execution lane had seven methods. Write alone and a paged read of an already filled cache are incomplete controls. The study captured and checked graphs, ran two warmup sweeps, then collected **4,704 intervals**. A cache write primed each cell. Within a cycle the twelve cells ran in random order. Two independent permutations and their reverses produced four observations per method per cell. The host synchronized before timing, recorded start and end events, and waited for the end event before stopping the wall timer.
+Each order, stream and execution lane had seven methods. Write alone and a paged read of an already filled cache are incomplete controls. The study captured and checked graphs, ran two warmup sweeps, then collected **4,704 intervals**. A cache write primed each cell. Within a cycle the twelve cells ran in random order. Two separately seeded random generators each produced a permutation of the seven methods. Running both permutations and their reverses gave four observations per method per cell. The host synchronized before timing, recorded start and end events, and waited for the end event before stopping the wall timer.
 
 The table uses all 14 common cycles. Each cycle first averages each method over its four appearances and then over the three streams. Resampling entire cycles preserves contemporaneous comparisons. The [automatic-power rules](methodology.md#hardware-matching) also yielded seven matched cycles per cell. Their four point estimates in table order were +8.46%, +7.06%, +8.07% and +7.19%. The selected periods differ across streams, so there is no common-cycle interval for this sensitivity. The replay also reports the first seven cycles. These are discovery data from one machine.
 
@@ -71,7 +71,7 @@ Across 1,008 layer checks, cache images, next-token writes, following decode res
 
 The larger in-process test used the actual vLLM model and cache. Each of the six attention layers had 455 physical pages, 576 slots per page and table width 10. Each pass offered 32 requests across ten groups. All 32 completed in both passes.
 
-The first pass used stock attention. In the second, both implementations computed each eligible output. The observer sent the direct result into the downstream layers and retained paged execution on history. An independent scatter checked the physical cache after the write and after attention. The observer included synchronization and shadow buffers, making this an **untimed correctness experiment**.
+The first pass used stock attention. In the second, both implementations computed each eligible output. The observer sent the direct result into the downstream layers and retained paged execution on history. A separate reference scatter checked the physical cache after the write and after attention. The observer included synchronization and shadow buffers, making this an **untimed correctness experiment**.
 
 | Check | Observation |
 |---|---|

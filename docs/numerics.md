@@ -6,7 +6,7 @@ A matrix can survive a bitwise round trip and produce different logits. The firs
 
 The incident used Qwen3-0.6B weights with 151,936 output rows, two activation vectors and reduction length 1,024. The old path reduced strided partials across a warp. Reconstructing that tree explained the observed discrepancies. Changing to 64 consecutive K16 updates recovered all 201 reference words. This conclusion applies to that operation, on those inputs, with that library dispatch.
 
-## Three independent checks
+## Three levels of correctness
 
 | Level | Contract | Test |
 |---|---|---|
@@ -22,7 +22,7 @@ For a word $u$, complement all 16 bits when its sign bit is set. Otherwise flip 
 
 The [portable control](../src/representation/bf16.py) separately stores little-endian words with DEFLATE level 1, a 16-byte descriptor including a checksum, and a payload padded to 128 bytes. For a payload of $b$ bytes and $n$ input words, storage is $16+128\lceil b/128\rceil$ bytes. A valid compression claim needs that total below $2n$. A valid speed claim also needs the encoding, reads, decoding, allocation and execution costs.
 
-An earlier private codec was tested on all 65,536 patterns distributed across 16 tiles, forcing 33 representation choices per tile. The public controls independently exercise the full word set, noncontiguous storage, both fragment layouts and corrupt records. Neither exhaustive single-word coverage nor a checksum proves every multiword stream or arithmetic path correct.
+An earlier private codec was tested on all 65,536 patterns distributed across 16 tiles, forcing 33 representation choices per tile. Separate public controls exercise the full word set, noncontiguous storage, both fragment layouts and corrupt records. Neither exhaustive single-word coverage nor a checksum proves every multiword stream or arithmetic path correct.
 
 ## Integer arithmetic as a diagnostic
 
@@ -87,6 +87,6 @@ The archive contains two families of GPU outputs over **the same 941,875,200 pos
 
 This was retrospective reconstruction. The inputs had been examined and **63,963,136 positions per GPU path** belonged to regions used in fitting. Cross-width analysis found 930,529,381 differences between *inferred* FP32 values, 469,945 between the archived BF16 results and three changed greedy IDs, all in converted Pythia. The first number comes from host models, with no claim of observing those internal registers.
 
-A full local replay against retained tensors checked the two GPU families and CPU outputs before publication. The public [tile records](../results/score_tiles.csv) and [dispatch counts](../results/dispatches.csv) support verification of dimensions, partitions, exclusions and totals. Re-running those original element comparisons needs the private tensors. The public synthetic tests check the arithmetic implementations independently.
+A full local replay against retained tensors checked the two GPU families and CPU outputs before publication. The public [tile records](../results/score_tiles.csv) and [dispatch counts](../results/dispatches.csv) support verification of dimensions, partitions, exclusions and totals. Re-running those original element comparisons needs the private tensors. The public synthetic tests check the arithmetic implementations without using the private tensors.
 
 For reduction-order inference see [Xie et al., FPRev](https://arxiv.org/abs/2411.00442) and [Yang et al., Taming Bitwise Behavior](https://arxiv.org/abs/2609.11356). The observed agreement is evidence about particular shapes and data. It does not specify NVIDIA hardware semantics, establish priority for arithmetic modeling, or cover unseen dispatches.

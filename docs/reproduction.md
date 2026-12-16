@@ -13,7 +13,7 @@ These instructions describe the environment and procedures for authorized use. S
 | Compiled host comparison | x86-64 with AVX2 and FMA | C++ agreement with the integer models on deterministic inputs |
 | CUDA build | CUDA toolkit with SM120 support | The published dense CUDA study compiles for the target architecture |
 | Optional synthetic check | Exclusive SM120 GPU | Checks the local stack on new synthetic inputs if executed successfully |
-| Original full replication | Additional private inputs, binaries and independent measurements | Outside the scope of this edition |
+| Original full replication | Additional private inputs, binaries and a new set of measurements | Outside the scope of this edition |
 
 ## CPU verification
 
@@ -45,7 +45,7 @@ diff -r docs/figures build/figures
 * Zero reported differences against the path-specific arithmetic reconstructions. Changing the GPU path itself changes 469,945 BF16 words.
 * 66,810 activities in eight windows. The illustrative fixed-work calculation rounds to +0.68%.
 
-These checks can expose a miscomputed denominator, missing timing, corrupted table, invalid selection or incorrect implementation. They cannot authenticate the physical machine, recreate discarded buffers or establish that a measurement took place independently of the original data collector.
+These checks can expose a miscomputed denominator, missing timing, corrupted table, invalid selection or incorrect implementation. They cannot authenticate the physical machine, recreate discarded buffers or verify that another team reproduced the measurements.
 
 ### Native arithmetic
 
@@ -71,7 +71,7 @@ The CUDA target compiles `src/cuda/warp_projection.cu` as a shared object with `
 
 The fixture targets Linux, a single visible SM120 device, PyTorch 2.14.0+cu130 and, for the attention check, vLLM 0.35.0 with the bundled FA2 backend. The historical attention comparisons also used FlashInfer 0.7.6.post1. Those competing paths are represented by measured tables. The fixture exercises the stock and direct routes and the dense controls. Use a compatible isolated environment and a build matching the installed runtime.
 
-The `--exclusive` switch requires an operator assertion. It cannot reserve hardware. Before any launch, independently secure exclusive access, check other jobs and locks, confirm AC and safe idle conditions, and arrange continuous process, temperature, clock and power monitoring. Stop on contention or missing telemetry. No power or clock changes are required. The controls used for the archived experiments are described in [methodology](methodology.md#hardware-matching).
+The `--exclusive` switch requires an operator assertion. It cannot reserve hardware. Before any launch, secure exclusive access yourself, check other jobs and locks, confirm AC and safe idle conditions, and arrange continuous process, temperature, clock and power monitoring. Stop on contention or missing telemetry. No power or clock changes are required. The controls used for the archived experiments are described in [methodology](methodology.md#hardware-matching).
 
 ```bash
 python -B -m benchmarks.gpu_check --exclusive --matrix-only
@@ -84,4 +84,4 @@ The second command includes the first check. Choose one. The matrix fixture test
 
 ## What remains private
 
-The public data cover elapsed intervals, relative telemetry, activity classes and comparison counts. Model files, activation tensors, original text, token sequences, raw profiler captures, proprietary readers and unreleased research are excluded. Independently obtaining the upstream models is insufficient to reconstruct the complete historical experiment. A future competitive claim requires new matched measurements, complete controls, exact numerical checks and a separate held-out service trial.
+The public data cover elapsed intervals, relative telemetry, activity classes and comparison counts. Model files, activation tensors, original text, token sequences, raw profiler captures, proprietary readers and unreleased research are excluded. The upstream models alone are insufficient to reconstruct the complete historical experiment. A future competitive claim requires new matched measurements, complete controls, exact numerical checks and a separate held-out service trial.

@@ -25,7 +25,7 @@ $$
 r=R\,t+g+8b,\qquad c=16j+2u+8h+p.
 $$
 
-Division and remainders recover the tile, slab, bank, half and pair uniquely. The warp therefore reads a permutation of the weight words. This says nothing about rounding. [The CPU test](../tests/test_layout.py) independently inverts the mapping for both tile heights over all 65,536 word patterns.
+Division and remainders recover the tile, slab, bank, half and pair uniquely. The warp therefore reads a permutation of the weight words. This says nothing about rounding. [The CPU test](../tests/test_layout.py) uses lane and pair coordinates to invert the mapping for both tile heights over all 65,536 word patterns.
 
 ## The matrix experiment
 
